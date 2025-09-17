@@ -1,0 +1,404 @@
+Absolutely! Here’s a **modern "Nike" inspired single-file website** using only HTML, CSS, and JS. All code is contained in one file as requested, featuring a beautiful background, nav bar, video, call to actions, product section, signup inputs, and a stylish footer.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nike | Inspired One-Page Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --nike-primary: #111;
+      --nike-accent: #e5e5e5;
+      --nike-red: #e74c3c;
+      --nike-bg: #f7f7f7;
+      --nike-green: #27ae60;
+    }
+    * {margin:0; padding:0; box-sizing:border-box;}
+    html, body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: var(--nike-bg);
+      color: var(--nike-primary);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      backdrop-filter: brightness(0.95);
+    }
+
+    nav {
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3vw;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav .logo {
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: -2px;
+      color: var(--nike-red);
+      text-shadow: 2px 2px 6px rgba(34,34,34,0.05);
+      font-family: 'Montserrat', sans-serif;
+    }
+    nav ul {
+      display: flex;
+      gap: 2vw;
+      list-style: none;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: var(--nike-primary);
+      font-size: 1.08rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover {
+      color: var(--nike-red);
+    }
+
+    header.hero-section {
+      height: 550px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      padding: 0 4vw;
+      background: rgba(255,255,255,0.7);
+      border-bottom: 2px solid #e5e5e5;
+    }
+    header .hero-content {
+      display: flex;
+      flex-direction: column;
+      max-width: 480px;
+      gap: 1.1rem;
+      z-index: 10;
+    }
+    header .hero-title {
+      font-size: 2.9rem;
+      line-height: 1.1;
+      font-weight: bold;
+    }
+    header .hero-desc {
+      font-size: 1.13rem;
+      color: #555;
+    }
+    header .hero-btns {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .btn-primary, .btn-secondary {
+      appearance: none; border: none; cursor: pointer; font-weight: 700;
+      padding: 0.7em 2em; font-size: 1rem; border-radius: 30px; transition: 0.17s;
+      outline: none; letter-spacing: 1px;
+    }
+    .btn-primary {
+      background: var(--nike-red); color: #fff;
+      box-shadow: 0 6px 14px rgba(231,76,60,0.07);
+    }
+    .btn-primary:hover { background: #c0392b;}
+    .btn-secondary {
+      background: #fff;
+      color: var(--nike-red);
+      border: 2px solid var(--nike-red);
+    }
+    .btn-secondary:hover {
+      background: var(--nike-red);
+      color: #fff;
+    }
+    header .hero-video {
+      position: absolute;
+      bottom: 20px; right: 32px;
+      width: 290px;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #fff;
+      min-width: 180px;
+    }
+
+    main {
+      background: rgba(252,252,252,0.95);
+      padding: 4rem 3vw 2rem 3vw;
+      min-height: 700px;
+    }
+
+    section#products {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: var(--nike-primary);
+      text-align: center;
+      letter-spacing: -1px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.2rem;
+      margin-bottom: 1rem;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+      padding: 1.4rem 1rem 1.2rem 1rem;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+      transition: transform 0.13s, box-shadow 0.15s;
+      min-height: 320px;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-5px) scale(1.027);
+      box-shadow: 0 8px 28px rgba(231,76,60,0.09);
+      z-index: 2;
+    }
+    .product-card img {
+      margin-bottom: 1.1rem;
+      width: 170px; height: 110px; object-fit: contain;
+    }
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--nike-primary);
+    }
+    .product-desc {
+      font-size: 0.97rem;
+      color: #777;
+      min-height: 48px;
+      margin-bottom: 1.2rem;
+    }
+    .product-price {
+      font-size: 1.06rem;
+      color: var(--nike-green);
+      font-weight: 700;
+    }
+    .buy-btn {
+      margin-top: 1rem;
+      background: var(--nike-primary);
+      color: #fff;
+      padding: 0.45em 1.35em;
+      border-radius: 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none; cursor:pointer;
+      transition: background 0.15s;
+      outline: none;
+      box-shadow: 0 2px 10px rgba(17,17,17,0.05);
+    }
+    .buy-btn:hover { background: var(--nike-red);}
+    
+    section#newsletter {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 520px;
+      margin: 0 auto 2.8rem auto;
+      padding: 2rem 2.5rem 2rem 2.5rem;
+      box-shadow: 0 4px 16px rgba(34,34,34,0.06);
+      text-align: center;
+    }
+    #newsletter h2 {
+      font-weight: 700; font-size: 1.22rem; margin-bottom: 1rem;
+      color: #111;
+    }
+    #newsletter form {
+      display: flex;
+      gap: 0.7rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    #newsletter input[type="email"] {
+      padding: 0.7em 1.4em;
+      border-radius: 16px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.18s;
+      outline: none;
+    }
+    #newsletter input[type="email"]:focus {
+      border-color: var(--nike-red);
+    }
+    #newsletter button {
+      background: var(--nike-red); color: #fff;
+      padding: 0.67em 1.4em;
+      border: none; border-radius: 16px;
+      font-weight: bold; font-size: 1rem; cursor: pointer;
+      transition: background 0.16s;
+    }
+    #newsletter button:hover {
+      background: var(--nike-primary);
+    }
+    .newsletter-confirm {
+      margin-top: 0.95rem;
+      color: var(--nike-green);
+      font-weight: 700;
+      font-size: 1.07rem;
+      display: none;
+    }
+
+    footer {
+      background: var(--nike-primary);
+      color: #fff;
+      text-align: center;
+      padding: 1.2rem 2vw;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+      margin-top: 2.2rem;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.03);
+    }
+    @media (max-width: 900px) {
+      header.hero-section { flex-direction: column; align-items: flex-start; height: auto; padding-top: 2rem; padding-bottom: 110px;}
+      header.hero-video { position:static; width:100%; margin-top:36px;}
+    }
+    @media (max-width: 600px) {
+      nav {flex-direction: column; gap: 0.7rem;}
+      header .hero-title {font-size:2rem;}
+      main {padding:2rem 2vw;}
+      #newsletter {padding:1.2rem 1vw;}
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">NIKE</div>
+    <ul>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#newsletter">Newsletter</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Unleash Your Potential.<br><span style="color:var(--nike-red);">Just Do It.</span></h1>
+      <div class="hero-desc">
+        Step into style and performance with Nike's latest collection.<br>
+        Discover innovation for every athlete—because if you have a body, you are an athlete.
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="window.scrollTo({ top: document.querySelector('#products').offsetTop-80, behavior: 'smooth' });">Shop Now</button>
+        <button class="btn-secondary" onclick="window.scrollTo({ top: document.querySelector('#newsletter').offsetTop-80, behavior: 'smooth' });">Join Newsletter</button>
+      </div>
+    </div>
+    <div class="hero-video">
+      <video width="100%" height="100%" muted loop autoplay playsinline>
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-runner-in-nike-shoes-on-track-17404-large.mp4" type="video/mp4" />
+        Your browser does not support video.
+      </video>
+    </div>
+  </header>
+
+  <main>
+    <section id="products">
+      <div class="section-title">Featured Sneakers</div>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1517263904808-5dc0d6c3e317?auto=format&fit=crop&w=800&q=80"
+               alt="Nike Air Zoom Pegasus 37"/>
+          <div class="product-name">Air Zoom Pegasus 37</div>
+          <div class="product-desc">Cushioned comfort for your run. Responsive foam and mesh upper keep you cool and fast.</div>
+          <div class="product-price">$119.99</div>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=800&q=80"
+               alt="Nike Air Force 1"/>
+          <div class="product-name">Air Force 1</div>
+          <div class="product-desc">Legendary style in timeless white leather. Everyday classic with unmatched comfort.</div>
+          <div class="product-price">$99.99</div>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1503342452485-86a096e79bba?auto=format&fit=crop&w=800&q=80"
+               alt="Nike React Infinity"/>
+          <div class="product-name">React Infinity Run</div>
+          <div class="product-desc">Designed to help reduce injury and keep you on the run. Soft, springy cushioning for support.</div>
+          <div class="product-price">$159.99</div>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter">
+      <h2>Join the Nike Newsletter for <span style="color:var(--nike-red);">exclusive offers</span></h2>
+      <form id="newsletter-form" autocomplete="off">
+        <input type="email" name="email" id="news-email" placeholder="Enter your email address" required />
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="newsletter-confirm" id="newsletter-confirm">Thank you for subscribing! ✔️</div>
+    </section>
+
+    <section id="about" style="margin-top: 2.7rem;">
+      <div class="section-title">About Nike</div>
+      <div style="max-width:700px;margin:0 auto;text-align:center;color:#555;font-size:1.05rem;line-height:1.6;">
+        <p>
+          <b>Nike, Inc.</b> is the world’s leading innovator in athletic footwear, apparel, equipment, and accessories.
+          For decades, we've empowered athletes worldwide through design, performance and inspiration. Our mission is simple:
+          <span style="color:var(--nike-red);"><b>Bring inspiration and innovation to every athlete*</b></span> in the world. Just Do It.™
+        </p>
+        <p style="font-size:0.96rem;margin-top:0.6em;">
+          *If you have a body, you are an athlete.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2024 Nike Website Demo | Designed for inspiration | Not for commercial use
+  </footer>
+
+  <script>
+    // Newsletter form handler
+    document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('news-email');
+      if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(emailInput.value.trim())) {
+        document.getElementById('newsletter-confirm').style.display = "block";
+        emailInput.disabled = true;
+        setTimeout(() => {
+          document.getElementById('newsletter-confirm').style.display = "none";
+          emailInput.disabled = false;
+          emailInput.value = "";
+        }, 3500);
+      } else {
+        emailInput.style.border = "1.7px solid var(--nike-red)";
+        setTimeout(()=>{emailInput.style.border = "";}, 1400);
+      }
+    });
+
+    // Smooth anchor scrolling (fallback for older browsers)
+    document.querySelectorAll('nav ul li a').forEach(el=>{
+      el.addEventListener('click', function(e){
+        const hash = el.getAttribute('href');
+        if(hash && hash[0]==="#") {
+          e.preventDefault();
+          const target = document.querySelector(hash);
+          if(target) window.scrollTo({top: target.offsetTop-70, behavior:"smooth"});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
